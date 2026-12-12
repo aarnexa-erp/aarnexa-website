@@ -126,10 +126,10 @@ header nav{gap:14px!important;font-size:14px!important}
 <script>
 (function(){var f=document.getElementById('demo-form'),s=document.getElementById('form-status'),b=f.querySelector('button[type=submit]');
 f.addEventListener('submit',function(e){e.preventDefault();b.disabled=true;b.textContent='Sending…';s.textContent='';
-fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){return r.json();}).then(function(d){
+var ac=window.AbortController?new AbortController():null;var tm=setTimeout(function(){if(ac)ac.abort();},20000);fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f),signal:ac?ac.signal:undefined}).then(function(r){return r.json();}).then(function(d){
 if(d.success){f.reset();s.style.color='#15803D';s.textContent='Thank you. We will be in touch within one working day.';}
 else{throw new Error();}}).catch(function(){s.style.color='#B91C1C';s.innerHTML='Sorry, that did not send. Please email <a href="mailto:demo@aarnexa.com">demo@aarnexa.com</a> or WhatsApp +91 84391 93919.';})
-.then(function(){b.disabled=false;b.textContent='Send request';});});})();
+.then(function(){clearTimeout(tm);b.disabled=false;b.textContent='Send request';});});})();
 </script>
 </body>
 </html>
