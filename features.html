@@ -35,6 +35,13 @@ section>div{padding-top:48px!important;padding-bottom:48px!important}
 header nav{gap:14px!important;font-size:14px!important}
 }
 </style>
+<style>
+.nx-badge{display:inline-flex;align-items:center;gap:6px;background:#FFF4EB;color:#C2410C;border-radius:999px;padding:3px 11px 3px 7px;font-weight:700;font-size:.92em;vertical-align:middle;white-space:nowrap}
+.nx-dark .nx-badge{background:#FFFFFF}
+@keyframes nxscan{0%{transform:translateY(0)}50%{transform:translateY(9px)}100%{transform:translateY(0)}}
+.nx-scan{animation:nxscan 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.nx-scan{animation:none}}
+</style>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1F2937; width: 100%; background: #FFFFFF">
@@ -159,7 +166,7 @@ header nav{gap:14px!important;font-size:14px!important}
 <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #D1D5DB">The work your team types by hand today, Aarnexa does by itself.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
-<div style="background: #273244; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #FFFFFF">Nexa reads your documents</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #D1D5DB">Nexa, the built-in document reader, reads invoices, BLs and phone photos and fills the job. You check and confirm.</p></div>
+<div style="background: #273244; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #FFFFFF">Nexa reads your documents</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #D1D5DB"><span class="nx-dark"><span class="nx-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" stroke="#C2410C" stroke-width="2"/><path d="M14 3v4h4" stroke="#C2410C" stroke-width="2"/><path class="nx-scan" d="M4 7.5h16" stroke="#F97316" stroke-width="2.6"/></svg>Nexa</span></span>, the built-in document reader, reads invoices, BLs and phone photos and fills the job. You check and confirm.</p></div>
 <div style="background: #273244; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #FFFFFF">Automatic SI draft reading</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #D1D5DB">Drop in the shipper's SI draft; shipper, consignee, cargo and containers fill in by themselves.</p></div>
 <div style="background: #273244; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #FFFFFF">Customers and vendors created for you</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #D1D5DB">New names found in documents are added to your masters automatically.</p></div>
 <div style="background: #273244; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #FFFFFF">Email pull, even when you are offline</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #D1D5DB">Attachments from your mailbox are collected every few minutes and filed to the right job, day and night.</p></div>

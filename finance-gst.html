@@ -36,6 +36,13 @@ header nav{gap:14px!important;font-size:14px!important}
 }
 </style>
 <link rel="stylesheet" href="assets/carousel.css">
+<style>
+.nx-badge{display:inline-flex;align-items:center;gap:6px;background:#FFF4EB;color:#C2410C;border-radius:999px;padding:3px 11px 3px 7px;font-weight:700;font-size:.92em;vertical-align:middle;white-space:nowrap}
+.nx-dark .nx-badge{background:#FFFFFF}
+@keyframes nxscan{0%{transform:translateY(0)}50%{transform:translateY(9px)}100%{transform:translateY(0)}}
+.nx-scan{animation:nxscan 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.nx-scan{animation:none}}
+</style>
 </head>
 <body>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1F2937; width: 100%; background: #FFFFFF">
@@ -78,7 +85,7 @@ header nav{gap:14px!important;font-size:14px!important}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px; font-weight: 700">Invoices with GST</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4B5563">Customer invoices made from the job charges, with GST and SAC codes filled in.</p></div>
 <div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px; font-weight: 700">Debit and credit notes in one click</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4B5563">Made straight from the job, ready to print or email.</p></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px; font-weight: 700">Vendor bills from email and scans</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4B5563">Nexa reads vendor invoices from email, PDFs and phone photos; you check and save.</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px; font-weight: 700">Vendor bills from email and scans</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4B5563"><span class="nx-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" stroke="#C2410C" stroke-width="2"/><path d="M14 3v4h4" stroke="#C2410C" stroke-width="2"/><path class="nx-scan" d="M4 7.5h16" stroke="#F97316" stroke-width="2.6"/></svg>Nexa</span> reads vendor invoices from email, PDFs and phone photos; you check and save.</p></div>
 <div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px; font-weight: 700">GST and TDS</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4B5563">E-invoice (IRN), e-way bill, GSTR-1, GSTR-3B, purchase GST and TDS.</p></div>
 <div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px; font-weight: 700">Receipts and payments</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4B5563">Customer receipts, vendor payments, advances and outstanding at a glance.</p></div>
 <div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 18px; font-weight: 700">Job profit and P&amp;L</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4B5563">Profit per job, unbilled costs, ledgers, P&amp;L, trial balance and export for your CA.</p></div>
