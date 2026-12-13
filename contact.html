@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book a free demo – Aarnexa ERP</title>
-<meta name="description" content="Book a free 20-minute demo of Aarnexa ERP or start a 7-day free trial. demo@aarnexa.com · WhatsApp +91 84391 93919.">
+<meta name="description" content="Book a free 20-minute demo of Aarnexa ERP or start a 7-day free trial. demo@aarnexa.com.">
 <meta property="og:title" content="Book a free demo – Aarnexa ERP">
-<meta property="og:description" content="Book a free 20-minute demo of Aarnexa ERP or start a 7-day free trial. demo@aarnexa.com · WhatsApp +91 84391 93919.">
+<meta property="og:description" content="Book a free 20-minute demo of Aarnexa ERP or start a 7-day free trial. demo@aarnexa.com.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aarnexa.com/contact.html">
 <meta property="og:image" content="https://aarnexa.com/assets/aarnexa-app-icon-512.png">
@@ -94,7 +94,6 @@ header nav{gap:14px!important;font-size:14px!important}
 <div style="background: #1F2937; color: #FFFFFF; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
 <h2 style="margin: 0; font-size: 22px; font-weight: 800">Talk to us directly</h2>
 <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #9CA3AF; font-weight: 600">DEMO AND TRIALS</span><a href="mailto:demo@aarnexa.com" style="color: #FDBA74; font-size: 17px; font-weight: 600">demo@aarnexa.com</a></div>
-<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #9CA3AF; font-weight: 600">PHONE / WHATSAPP</span><a href="https://wa.me/918439193919" style="color: #FDBA74; font-size: 17px; font-weight: 600">+91 84391 93919</a></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #9CA3AF; font-weight: 600">OFFICE</span><span style="font-size: 15px; line-height: 1.5; color: #E5E7EB">Mumbai, India</span></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #9CA3AF; font-weight: 600">HOURS</span><span style="font-size: 15px; color: #E5E7EB">Mon–Sat, 10:00–19:00 IST</span></div>
 </div>
@@ -131,7 +130,7 @@ header nav{gap:14px!important;font-size:14px!important}
 f.addEventListener('submit',function(e){e.preventDefault();b.disabled=true;b.textContent='Sending…';s.textContent='';
 var ac=window.AbortController?new AbortController():null;var tm=setTimeout(function(){if(ac)ac.abort();},20000);fetch(f.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f),signal:ac?ac.signal:undefined}).then(function(r){return r.text().then(function(t){var d;try{d=JSON.parse(t);}catch(x){d={success:false,message:'HTTP '+r.status};}return d;});}).then(function(d){
 if(d.success){f.reset();s.style.color='#15803D';s.textContent='Thank you. We will be in touch within one working day.';}
-else{throw new Error(d.message||'Unknown error');}}).catch(function(e){s.style.color='#B91C1C';s.innerHTML='Sorry, that did not send. Please email <a href="mailto:demo@aarnexa.com">demo@aarnexa.com</a> or WhatsApp +91 84391 93919.<br><small style="font-weight:400;color:#6B7280">('+String(e&&e.message||e).replace(/[<>&]/g,'')+')</small>';})
+else{throw new Error(d.message||'Unknown error');}}).catch(function(e){s.style.color='#B91C1C';s.innerHTML='Sorry, that did not send. Please email <a href="mailto:demo@aarnexa.com">demo@aarnexa.com</a>.<br><small style="font-weight:400;color:#6B7280">('+String(e&&e.message||e).replace(/[<>&]/g,'')+')</small>';})
 .then(function(){clearTimeout(tm);b.disabled=false;b.textContent='Send request';});});})();
 </script>
 </body>
