@@ -1,4 +1,4 @@
-.ax-car{position:relative;width:100%;margin-top:8px}
+.ax-car{position:relative;width:100%;max-width:1102px;margin:8px auto 0}
 .ax-win{background:#fff;border:1px solid #E5E7EB;border-radius:14px;box-shadow:0 24px 48px rgba(31,41,55,.14);overflow:hidden}
 .ax-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#F3F4F6;border-bottom:1px solid #E5E7EB}
 .ax-bar i{width:10px;height:10px;border-radius:5px;background:#D1D5DB;display:block}
