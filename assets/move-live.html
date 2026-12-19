@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Move a document in one tap</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:1280px;height:720px;overflow:hidden;font-family:Inter,sans-serif;color:#111827;background:radial-gradient(900px 420px at 50% 110%,#F6EEE9,#F7F8FA 70%)}
+body{transform-origin:0 0}
+.win{position:absolute;left:90px;top:44px;width:1100px;background:#fff;border:1px solid #E5E7EB;border-radius:18px;box-shadow:0 30px 80px rgba(15,30,60,.14);overflow:hidden}
+.top{display:flex;align-items:center;gap:14px;padding:16px 24px;border-bottom:1px solid #F1F2F4}
+.dots i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+.top img{height:26px}
+.jn{margin-left:auto;font-weight:700;font-size:15px;letter-spacing:.02em}
+.chip{font-size:11.5px;font-weight:700;color:#2554D6;background:#EEF3FF;border-radius:999px;padding:4px 10px;letter-spacing:.04em}
+.tabs{display:flex;gap:30px;padding:0 32px;border-bottom:1px solid #F1F2F4;font-size:13.5px;font-weight:600;color:#4B5563;letter-spacing:.03em}
+.tabs span{padding:16px 0}.tabs .on{color:#2554D6;border-bottom:2px solid #2554D6}
+.tabs b{font-size:11px;background:#EEF3FF;color:#2554D6;border-radius:999px;padding:2px 7px;margin-left:5px}
+.card{margin:26px 32px 32px;border:1px solid #E5E7EB;border-radius:14px;position:relative}
+.ch{display:flex;align-items:center;gap:12px;padding:16px 20px;font-weight:700;font-size:14px;letter-spacing:.03em}
+.ch .b{margin-left:auto;display:flex;gap:10px}.ch .b span{border:1px solid #E5E7EB;border-radius:8px;padding:8px 14px;font-size:12.5px}
+.cb{width:16px;height:16px;border:1.5px solid #9CA3AF;border-radius:4px;flex:none}
+.list{position:relative}
+.row{display:flex;align-items:center;gap:16px;padding:0 20px;height:66px;border-top:1px solid #F1F2F4;background:#fff;position:relative}
+.ft{font-size:11px;font-weight:800;border-radius:6px;padding:5px 7px;flex:none}
+.pdf{background:#FEE2E2;color:#B91C1C}.jpg{background:#E0E7FF;color:#3730A3}
+.nm b{display:block;font-size:14px;letter-spacing:.03em}.nm small{font-size:12px;color:#6B7280;letter-spacing:.04em}
+.dt{margin-left:auto;width:220px;font-size:12.5px;color:#6B7280;letter-spacing:.03em}
+.acts{display:flex;gap:8px;justify-content:flex-end;width:190px}
+.ib{height:32px;min-width:32px;border:1px solid #E5E7EB;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#374151;font-size:12px;font-weight:800;gap:5px;padding:0 8px;white-space:nowrap}
+.ib.ask{background:#DC2626;border-color:#DC2626;color:#fff}
+.strip{position:absolute;left:12px;right:12px;height:48px;border-radius:10px;background:#1F2937;color:#fff;display:flex;align-items:center;gap:16px;padding:0 18px;font-size:13px;letter-spacing:.04em;overflow:hidden}
+.strip b{color:#93B4E8}
+.strip i{position:absolute;left:0;bottom:0;height:3px;background:#5B8DEF}
+.pc{position:absolute;left:0;top:0;pointer-events:none}
+.cap{position:absolute;left:0;right:0;top:566px;text-align:center}
+.cap h1{margin:0;font-size:34px;letter-spacing:-.02em;font-weight:800;color:#0F1E3C}
+.cap p{margin:10px 0 0;font-size:19px;color:#4B5563;min-height:26px}
+#cur{position:absolute;width:28px;height:28px;z-index:50;pointer-events:none}
+
+.menu{display:none;position:absolute;width:130px;background:#fff;border:1px solid #E5E7EB;border-radius:10px;box-shadow:0 14px 30px rgba(15,30,60,.14);padding:6px;font-size:12.5px;font-weight:700;letter-spacing:.04em;z-index:20}
+.menu div{padding:8px 10px;border-radius:6px}.menu .hi{background:#EEF3FF;color:#2554D6}
+.shade{display:none;position:absolute;inset:0;background:rgba(15,30,60,.32);z-index:25}
+.dlg{display:none;position:absolute;left:150px;top:64px;width:800px;background:#fff;border-radius:16px;box-shadow:0 30px 80px rgba(15,30,60,.3);z-index:30;padding:20px 22px;font-size:12.5px;letter-spacing:.03em}
+.dlg h3{margin:0 0 12px;font-size:15px;letter-spacing:.03em}
+.now{background:#F7F8FA;border-radius:8px;padding:9px 12px;color:#4B5563}
+.lk{margin:12px 0;color:#6B7280;font-size:11.5px;font-weight:700}.lk span{display:inline-block;margin-left:8px;border:1.5px solid #2554D6;color:#2554D6;border-radius:999px;padding:5px 12px}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.col{border:1px solid #E5E7EB;border-radius:10px;padding:10px}.col b{display:block;color:#2554D6;font-size:11.5px;margin-bottom:8px}
+.op{border:1px solid #E5E7EB;border-radius:7px;padding:6px 9px;margin-bottom:5px;font-weight:600;font-size:11.5px}
+.op.cur{color:#9CA3AF;background:#F7F8FA}.op.sel{background:#2554D6;border-color:#2554D6;color:#fff}
+.tabs .flash{color:#2554D6}
+</style></head><body>
+<div class="win" id="win">
+<div class="top"><span class="dots"><i style="background:#F87171"></i><i style="background:#FBBF24"></i><i style="background:#34D399"></i></span><img src="aarnexa-logo.svg" alt=""><span class="jn">IMP-2026-0412</span><span class="chip">FCL IMPORT</span></div>
+<div class="tabs"><span>OVERVIEW</span><span class="on">SHIPPING DOCS<b id="cnt">3</b></span><span>ARRIVAL &amp; DO</span><span id="cus">CUSTOMS<b id="cc" style="display:none">1</b></span><span>VENDOR BILLS</span><span>COSTING</span><span>BILLING</span></div>
+<div class="card"><div class="ch"><span class="cb"></span><span id="ttl">SHIPPING DOCUMENTS (3)</span><span class="b"><span>VIEW ALL</span><span>DOWNLOAD ALL</span></span></div>
+<div class="list" id="list">
+<div class="row" id="mv"><span class="cb"></span><span class="ft pdf">PDF</span><span class="nm"><b>MASTER BILL OF LADING</b><small>BE_DRAFT_0412.PDF · 210 KB</small></span><span class="dt">15 DEC 12:19 · ADMIN</span><span class="acts"><span class="ib">◉</span><span class="ib">↓</span><span class="ib" id="more">···</span><span class="ib bn"></span></span></div>
+<div class="row" id="r2"><span class="cb"></span><span class="ft pdf">PDF</span><span class="nm"><b>HOUSE BILL OF LADING</b><small>HBL_SUNRISE_0412.PDF · 186 KB</small></span><span class="dt">15 DEC 12:20 · ADMIN</span><span class="acts"><span class="ib">◉</span><span class="ib">↓</span><span class="ib">···</span><span class="ib bn"></span></span></div>
+<div class="row" id="r3"><span class="cb"></span><span class="ft jpg">JPG</span><span class="nm"><b>PACKING LIST</b><small>PL_SUNRISE.JPG · 92 KB</small></span><span class="dt">15 DEC 10:02 · RAVI</span><span class="acts"><span class="ib">◉</span><span class="ib">↓</span><span class="ib">···</span><span class="ib bn"></span></span></div>
+<div class="strip" id="strip"><b>↶ TAP TO UNDO</b><span>MOVED TO CUSTOMS · BILL OF ENTRY</span><i id="bar"></i></div>
+<div class="menu" id="menu"><div>EDIT</div><div id="mvopt">MOVE</div></div>
+</div></div>
+<div class="shade" id="shade"></div>
+<div class="dlg" id="dlg"><h3>MOVE BE_DRAFT_0412.PDF</h3><div class="now">NOW: <b>SHIPPING DOCS · MASTER BILL OF LADING</b></div>
+<div class="lk">NEXA SAYS IT LOOKS LIKE<span>BILL OF ENTRY · CUSTOMS</span></div>
+<div class="cols"><div class="col"><b>SHIPPING DOCS</b><div class="op cur">MASTER BL · NOW</div><div class="op">HOUSE BL</div><div class="op">TELEX MBL</div></div>
+<div class="col"><b>ARRIVAL &amp; DO</b><div class="op">ARRIVAL NOTICE</div><div class="op">DELIVERY ORDER</div><div class="op">CHA NOC</div></div>
+<div class="col"><b>CUSTOMS</b><div class="op" id="boe">BILL OF ENTRY</div><div class="op">FREIGHT CERTIFICATE</div><div class="op">CHECKLIST</div></div>
+<div class="col"><b>VENDOR BILLS</b><div class="op">SHIPPING LINE INVOICE</div><div class="op">CHA INVOICE</div></div></div></div>
+</div>
+<div class="cap"><h1>Move a document in one tap</h1><p id="sub">&nbsp;</p></div>
+<svg id="cur" viewBox="0 0 24 24"><path d="M4 2l15 11-7 1 4 8-3 1-4-8-5 5z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+<script>
+var BIN='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
+document.querySelectorAll('.bn').forEach(function(e){e.innerHTML=BIN});
+var $=function(i){return document.getElementById(i)},mv=$('mv'),r2=$('r2'),r3=$('r3'),menu=$('menu'),dlg=$('dlg'),shade=$('shade'),strip=$('strip'),bar=$('bar'),cur=$('cur'),sub=$('sub'),ttl=$('ttl'),cnt=$('cnt'),cc=$('cc'),cus=$('cus'),more=$('more'),mvopt=$('mvopt'),boe=$('boe');
+var H=mv.offsetHeight,top0=mv.offsetTop;
+menu.style.left=(more.offsetLeft+mv.offsetLeft-90)+'px';menu.style.top=(top0+H-6)+'px';
+strip.style.top=(top0+(H-48)/2)+'px';
+function ez(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+function cl(v){return Math.max(0,Math.min(1,v))}
+function rc(el){var a=el.getBoundingClientRect(),k=(document.body.getBoundingClientRect().width/1280)||1;return{x:(a.left+a.width/2)/k,y:(a.top+a.height/2)/k}}
+function pos(t,pts){for(var i=pts.length-1;i>=0;i--)if(t>=pts[i][0]){var a=pts[i],b=pts[i+1];if(!b)return a[1];var p=ez(cl((t-a[0])/(b[0]-a[0])));return{x:a[1].x+(b[1].x-a[1].x)*p,y:a[1].y+(b[1].y-a[1].y)*p}}return pts[0][1]}
+var T1=1.5,T2=2.5,T3=4.6,T4=8.4,END=11.5,P;
+function setT(t){
+ if(!P){menu.style.display='block';dlg.style.display='block';P={m:rc(more),o:rc(mvopt),b:rc(boe),c:rc(cus),s:rc(strip),r:rc(mv)};}
+ menu.style.display=(t>=T1&&t<T2+0.15)?'block':'none';mvopt.className=t>=T2-0.35?'hi':'';
+ var dOn=t>=T2+0.15&&t<T3+0.35;dlg.style.display=shade.style.display=dOn?'block':'none';var da=cl((t-T2-0.15)/0.25)*(1-cl((t-T3-0.1)/0.25));dlg.style.opacity=shade.style.opacity=String(da);dlg.style.transform='scale('+(0.97+0.03*da)+')';
+ boe.className='op'+(t>=T3-0.1?' sel':'');
+ // row flies to CUSTOMS tab
+ var fly=cl((t-T3-0.35)/0.7),moved=t>=T3+0.35&&t<T4,back=cl((t-T4)/0.5);
+ if(moved){var e=ez(fly);mv.style.transform='translate('+(P.c.x-P.r.x)*e*0.9+'px,'+(P.c.y-P.r.y)*e+'px) scale('+(1-0.7*e)+')';mv.style.opacity=String(1-e);mv.style.zIndex=10}
+ else if(t>=T4){var e2=1-ez(back);mv.style.transform='translate('+(P.c.x-P.r.x)*e2*0.9+'px,'+(P.c.y-P.r.y)*e2+'px) scale('+(1-0.7*e2)+')';mv.style.opacity=String(1-e2)}
+ else{mv.style.transform='none';mv.style.opacity='1'}
+ var inC=t>=T3+1.0&&t<T4;cc.style.display=inC?'inline':'none';cus.className=inC&&t<T3+1.8?'flash':'';
+ var n=inC?2:3;ttl.textContent='SHIPPING DOCUMENTS ('+n+')';cnt.textContent=n;
+ var sOn=t>=T3+1.0&&t<T4;strip.style.display=sOn?'flex':'none';strip.style.opacity=String(cl((t-T3-1.0)/0.25));bar.style.width=Math.max(0,100-(t-T3-1.0)/5*100)+'%';
+ var g=t>=T4+0.5?cl(1-(t-T4-0.5)/1.2):0;mv.style.boxShadow=g?'inset 0 0 0 2px rgba(91,141,239,'+g+')':'none';
+ var pts=[[0,{x:760,y:520}],[0.6,{x:760,y:520}],[1.35,{x:P.m.x-3,y:P.m.y-3}],[1.9,{x:P.m.x-3,y:P.m.y-3}],[2.35,{x:P.o.x-3,y:P.o.y-3}],[3.2,{x:P.o.x-3,y:P.o.y-3}],[4.4,{x:P.b.x-20,y:P.b.y-3}],[6.6,{x:P.b.x-20,y:P.b.y+40}],[8.2,{x:P.s.x-260,y:P.s.y}],[9.4,{x:P.s.x-260,y:P.s.y}],[10.4,{x:P.s.x-420,y:P.s.y+120}]];
+ var c=pos(t,pts),tap=[T1,T2,T3,T4].some(function(k){return t>=k&&t<k+.18});cur.style.left=c.x+'px';cur.style.top=c.y+'px';cur.style.transform='scale('+(tap?.82:1)+')';
+ sub.textContent=t<T1?'Filed in the wrong tab? Open ··· on the file':t<T2+0.2?'Choose MOVE':t<T3+0.3?'Tap the type it really is – Nexa already suggests it':t<T3+2.4?'It flies into the right tab and is read again':t<T4?'Made a mistake? Tap the strip to undo':'Back where it was';
+}
+(function(){function fit(){document.body.style.transform='scale('+(window.innerWidth/1280)+')'}fit();window.addEventListener('resize',fit);
+setT(0);if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){setT(4.2);return}
+var t0=performance.now();(function f(n){setT(((n-t0)/1000)%END);requestAnimationFrame(f)})(t0)})();
+</script></body></html>
