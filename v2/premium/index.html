@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0B0F19;background:#fff;-webkit-font-smoothing:antialiased}
+p{margin:0}a{color:inherit;text-decoration:none}
+.c{max-width:1140px;margin:0 auto;padding:0 28px}
+.mock{background:#FFFBEB;border-bottom:1px dashed #F59E0B;color:#92400E;font-size:12.5px;text-align:center;padding:6px}
+.hd{border-bottom:1px solid #F1F2F4}
+.hd .c{display:flex;align-items:center;height:76px;gap:34px}
+.hd nav{display:flex;gap:30px;font-size:14.5px;color:#4B5563;font-weight:500}
+.hd .r{margin-left:auto;display:flex;gap:12px;align-items:center;font-size:14.5px;font-weight:500}
+.b1{background:#0B0F19;color:#fff;border-radius:999px;padding:11px 20px;font-weight:600;font-size:14.5px}
+.b2{border:1px solid #D7DAE0;border-radius:999px;padding:10px 19px;font-weight:600;font-size:14.5px;color:#0B0F19;background:#fff}
+.bo{background:#F97316;color:#fff;border-radius:999px;padding:16px 28px;font-weight:700;font-size:16px;display:inline-block}
+.bg{border:1px solid #D7DAE0;border-radius:999px;padding:15px 26px;font-weight:600;font-size:16px;display:inline-block;background:#fff}
+.eye{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6B7280}
+h1{font-size:76px;line-height:1;letter-spacing:-.045em;font-weight:800;margin:22px 0 22px}
+h1 em{font-style:normal;color:#F97316}
+h2{font-size:46px;line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:14px 0 16px}
+.lead{font-size:20px;line-height:1.6;color:#4B5563;max-width:640px}
+.hero{padding:96px 0 40px;text-align:center}
+.vid{margin:64px auto 0;max-width:1000px;border-radius:22px;overflow:hidden;border:1px solid #ECEEF1;box-shadow:0 40px 100px rgba(11,15,25,.12)}
+.vid img{display:block;width:100%}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #F1F2F4;border-bottom:1px solid #F1F2F4;margin-top:96px}
+.proof div{padding:30px 24px;border-left:1px solid #F1F2F4}
+.proof div:first-child{border-left:0}
+.proof b{display:block;font-size:17px;letter-spacing:-.01em}
+.proof span{font-size:14px;color:#6B7280}
+.sec{padding:120px 0}
+.tabs{display:inline-flex;gap:4px;background:#F4F5F7;border-radius:999px;padding:5px;margin-top:30px}
+.tab{padding:9px 18px;border-radius:999px;font-size:14px;font-weight:600;color:#4B5563}
+.tab.on{background:#fff;color:#0B0F19;box-shadow:0 2px 8px rgba(11,15,25,.08)}
+.frame{margin:34px auto 0;max-width:980px;border-radius:18px;overflow:hidden;border:1px solid #ECEEF1;box-shadow:0 30px 80px rgba(11,15,25,.10)}
+.frame img{display:block;width:100%}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:70px}
+.num{font-size:15px;font-weight:700;color:#F97316}
+.three h3{font-size:26px;letter-spacing:-.02em;margin:12px 0 10px}
+.three p{font-size:16.5px;line-height:1.6;color:#4B5563}
+.book{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.cal{border:1px solid #ECEEF1;border-radius:20px;padding:26px;box-shadow:0 30px 80px rgba(11,15,25,.08)}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:16px 0 18px}
+.d{border:1px solid #ECEEF1;border-radius:12px;padding:10px 0;text-align:center;font-size:13px;color:#4B5563}
+.d b{display:block;font-size:18px;color:#0B0F19}
+.d.on{border-color:#0B0F19;background:#0B0F19;color:#fff}.d.on b{color:#fff}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.s{border:1px solid #D7DAE0;border-radius:10px;padding:11px;text-align:center;font-weight:600;font-size:14px}
+.s.on{border-color:#F97316;color:#C2410C;background:#FFF7ED}
+.dark{background:#0B0F19;color:#fff;border-radius:28px;padding:84px 40px;text-align:center}
+.ft{padding:40px 0;color:#6B7280;font-size:14px}
+.ft .c{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:820px){
+.hd nav,.hd .r .hide{display:none}.hd .c{gap:12px}
+h1{font-size:44px}h2{font-size:32px}.lead{font-size:17px}.hero{padding:56px 0 20px}
+.proof{grid-template-columns:1fr 1fr;margin-top:56px}.proof div{border-left:0;border-top:1px solid #F1F2F4;padding:20px 8px}
+.sec{padding:72px 0}.three{grid-template-columns:1fr;gap:34px;margin-top:40px}
+.book{grid-template-columns:1fr;gap:30px}.days{grid-template-columns:repeat(3,1fr)}
+.tabs{flex-wrap:wrap;justify-content:center;border-radius:18px}.dark{padding:56px 22px}
+.bo,.bg{width:100%;text-align:center}
+}
+</style></head><body>
+<div class="mock"><b>MOCK · PREMIUM HOME</b> — not live</div>
+<header class="hd"><div class="c">
+<img src="../../assets/aarnexa-logo.svg" alt="Aarnexa" style="height:32px;width:auto">
+<nav><a>Product</a><a>Nexa</a><a>Pricing</a><a>Help</a></nav>
+<div class="r"><a class="hide">Log in</a><a class="b2 hide">Book a call</a><a class="b1">Try Aarnexa</a></div>
+</div></header>
+
+<section class="hero"><div class="c">
+<p class="eye">The freight forwarding ERP</p>
+<h1>Drop the document.<br><em>Nexa</em> fills the job.</h1>
+<p class="lead" style="margin:0 auto">Sea export, import, sales and finance in one place. Built by a forwarder, for forwarders.</p>
+<p style="margin-top:38px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="bo">Try Aarnexa for 7 days</a><a class="bg">Book a 30-min call</a></p>
+<div class="vid"><img src="../../assets/video/nexa-reads-bl.jpg" alt=""></div>
+</div>
+<div class="c"><div class="proof">
+<div><b>No per-shipment fees</b><span>One price per user</span></div>
+<div><b>Indian GST built in</b><span>GST, TDS and e-invoice</span></div>
+<div><b>Backed up every night</b><span>Encrypted, 90 days kept</span></div>
+<div><b>Built by a forwarder</b><span>Made in Mumbai</span></div>
+</div></div></section>
+
+<section class="sec" style="padding-top:110px;text-align:center"><div class="c">
+<p class="eye">One ERP</p>
+<h2>Every desk. One job file.</h2>
+<div class="tabs"><span class="tab on">Sea Import</span><span class="tab">Sea Export</span><span class="tab">Sales CRM</span><span class="tab">Finance</span><span class="tab">Air · soon</span></div>
+<div class="frame"><img src="../../assets/screens/imp-1-1x.jpg" srcset="../../assets/screens/imp-1-1x.jpg 820w, ../../assets/screens/imp-1.jpg 2200w" alt=""></div>
+</div></section>
+
+<section class="sec" style="background:#FAFAFB;border-top:1px solid #F1F2F4;border-bottom:1px solid #F1F2F4"><div class="c">
+<p class="eye">Why forwarders switch</p>
+<h2 style="max-width:720px">Less typing. Nothing missed. Nothing unbilled.</h2>
+<div class="three">
+<div><span class="num">01</span><h3>Less typing</h3><p>Nexa reads BLs, drafts and vendor bills, and learns each agent's layout.</p></div>
+<div><span class="num">02</span><h3>Nothing missed</h3><p>Every morning: DO pending, free days ending, documents missing.</p></div>
+<div><span class="num">03</span><h3>Nothing unbilled</h3><p>A cost not charged to the customer is flagged before the job closes.</p></div>
+</div></div></section>
+
+<section class="sec"><div class="c book">
+<div><p class="eye">Talk to us</p><h2>Pick a time. That's it.</h2>
+<p class="lead" style="font-size:18px">A 30-minute call with the team that built Aarnexa. Choose a slot that suits you; the invite and reminder come by email.</p></div>
+<div class="cal">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">Aarnexa walkthrough · 30 min</b><span style="font-size:13px;color:#6B7280">IST · Online</span></div>
+<div class="days"><div class="d">Mon<b>21</b></div><div class="d on">Tue<b>22</b></div><div class="d">Wed<b>23</b></div><div class="d">Thu<b>24</b></div><div class="d">Fri<b>25</b></div><div class="d">Sat<b>26</b></div></div>
+<div class="slots"><span class="s">11:00</span><span class="s">12:00</span><span class="s on">15:00</span><span class="s">16:00</span><span class="s">17:00</span><span class="s">17:30</span></div>
+<p style="margin-top:18px"><a class="b1" style="display:block;text-align:center;padding:14px">Confirm Tue 22 Dec, 15:00</a></p>
+</div></div></section>
+
+<section style="padding:0 0 100px"><div class="c"><div class="dark">
+<p class="eye" style="color:#9CA3AF">Ready when you are</p>
+<h2 style="color:#fff;font-size:52px">See your own work in Aarnexa.</h2>
+<p style="margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="bo">Try Aarnexa for 7 days</a><a class="bg" style="background:transparent;color:#fff;border-color:#374151">Book a call</a></p>
+</div></div></section>
+<footer class="ft"><div class="c"><span>© 2026 Aarnexa Solutions · Mumbai</span><span>Product · Nexa · Pricing · Help · Privacy · Terms</span></div></footer>
+</body></html>
