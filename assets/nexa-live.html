@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexa reads an HBL draft</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:1280px;height:720px;overflow:hidden;font-family:Inter,sans-serif;color:#111827;background:radial-gradient(900px 420px at 50% -5%,#F6EEE9,#fff 75%)}
+.cap{position:absolute;top:34px;left:0;right:0;text-align:center}
+.cap h1{margin:0;font-size:40px;font-weight:800;letter-spacing:-.02em}
+.cap h1 em{font-style:normal;color:#C8662F}
+.cap p{margin:8px 0 0;font-size:18px;color:#4B5563;min-height:24px}
+.doc{position:absolute;left:60px;top:120px;width:500px;background:#fff;border:1px solid #E5E7EB;border-radius:16px;box-shadow:0 24px 60px rgba(17,24,39,.14);padding:20px 22px;overflow:hidden;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#374151;line-height:1.55}
+.doc .t{font-family:Inter;font-weight:800;font-size:15px;color:#111827;margin-bottom:6px;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #EEF0F3;padding:9px 0;transition:none}
+.k{color:#9CA3AF;font-size:10.5px;font-family:Inter;font-weight:700;letter-spacing:.04em}
+.row.lit span.v{background:#F3DFD2;border-radius:3px}
+.scan{position:absolute;left:0;right:0;height:3px;background:#C8662F;box-shadow:0 0 22px 8px rgba(200,102,47,.35)}
+.arrow{position:absolute;left:578px;top:330px;width:84px;text-align:center;color:#C8662F;font-weight:800;font-size:13px}
+.job{position:absolute;left:680px;top:120px;width:540px;background:#fff;border:1px solid #E5E7EB;border-radius:16px;box-shadow:0 24px 60px rgba(17,24,39,.14);overflow:hidden}
+.bar{background:#F8FAFC;border-bottom:1px solid #EEF0F3;padding:12px 16px;font-weight:800;font-size:13px;letter-spacing:.03em;display:flex;justify-content:space-between;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:6px;border-radius:7px;padding:4px 9px;font-size:11px;font-weight:800;letter-spacing:.03em;border:1px solid}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px}
+.f{border:1px solid #E5E7EB;border-radius:9px;padding:8px 10px;height:52px;background:#fff}
+.f.n{background:#FFFBEB;border-color:#FDE68A}
+.f .l{font-size:10px;font-weight:700;color:#6B7280;letter-spacing:.04em;display:flex;justify-content:space-between}
+.f .l i{font-style:normal;color:#B45309;opacity:0}
+.f.n .l i{opacity:1}
+.f .vv{font-size:13.5px;font-weight:700;margin-top:3px;white-space:nowrap;overflow:hidden}
+.foot{padding:0 16px 16px;display:flex;justify-content:space-between;align-items:center}
+.cj{background:#3F6FC4;color:#fff;font-weight:800;font-size:12.5px;border-radius:8px;padding:10px 14px}
+.logo{position:absolute;right:40px;bottom:24px;height:26px;opacity:.9}
+body{transform-origin:0 0}</style></head><body>
+<div class="cap" style="display:none"><h1>Drop the HBL draft. <em>Nexa</em> fills the job.</h1><p id="sub">&nbsp;</p></div>
+<div class="doc" id="doc"><div class="t"><span>HOUSE BILL OF LADING · DRAFT</span><span style="color:#9CA3AF">PDF</span></div>
+<div class="row"><div><div class="k">SHIPPER</div><span class="v">GOLDEN STAR TEXTILE CO.</span><br>NINGBO, CHINA</div><div><div class="k">HBL NO.</div><span class="v">NBHB2612048</span></div></div>
+<div class="row"><div><div class="k">CONSIGNEE</div><span class="v">ARAVALI PHARMA LTD.</span><br>MUMBAI, INDIA</div><div><div class="k">VESSEL / VOY</div><span class="v">ONE HARMONY / 311</span></div></div>
+<div class="row"><div><div class="k">PORT OF LOADING</div><span class="v">NINGBO</span></div><div><div class="k">PORT OF DISCHARGE</div><span class="v">NHAVA SHEVA</span></div></div>
+<div class="row"><div><div class="k">CONTAINER / TYPE</div><span class="v">ONEU 2047713 / 40HC</span></div><div><div class="k">PKGS · KG · CBM</div><span class="v">412 CTNS · 8,240 · 61.2</span></div></div>
+<div class="row"><div><div class="k">MARKS &amp; NOS</div><span class="v">AP/26/MUM 1-412</span></div><div><div class="k">FREIGHT</div><span class="v">COLLECT</span></div></div>
+<div class="scan" id="scan"></div></div>
+<div class="arrow"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#C8662F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div>NEXA</div></div>
+<div class="job"><div class="bar"><span>CREATE IMPORT JOB</span><span class="tag" id="tag"></span></div>
+<div class="grid" id="grid"></div>
+<div class="foot"><span id="hint" style="font-size:11.5px;color:#6B7280;font-weight:600">&nbsp;</span><span class="cj" id="cj">CREATE JOB</span></div></div>
+<img class="logo" src="aarnexa-logo.svg" alt="">
+<script>
+const F=[['SHIPPER','Golden Star Textile Co.',0],['HBL NO.','NBHB2612048',0],['CUSTOMER (CONSIGNEE)','Aravali Pharma Ltd.',1],['VESSEL / VOYAGE','One Harmony / 311',1],['PORT OF LOADING','CNNGB - NINGBO, CHINA',2],['PORT OF DISCHARGE','INNSA - NHAVA SHEVA, INDIA',2],['CONTAINER','ONEU2047713 · 40HC',3],['PACKAGES · KG · CBM','412 · 8,240 · 61.2',3],['MARKS AND NUMBERS','AP/26/MUM 1-412',4],['FREIGHT TERMS','Collect',4]];
+const grid=document.getElementById('grid');
+F.forEach(f=>{grid.insertAdjacentHTML('beforeend',`<div class="f"><div class="l">${f[0]}<i>NEXA</i></div><div class="vv"></div></div>`)});
+const boxes=[...grid.children],rows=[...document.querySelectorAll('.row')],scan=document.getElementById('scan'),tag=document.getElementById('tag'),sub=document.getElementById('sub'),hint=document.getElementById('hint'),cj=document.getElementById('cj');
+const ico=c=>`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z" stroke="${c}" stroke-width="2"/><path d="M14 3v4h4" stroke="${c}" stroke-width="2"/><path d="M4 12h16" stroke="${c==='#8A3F18'?'#C8662F':c}" stroke-width="2.6"/></svg>`;
+function rowTop(i){return rows[i].offsetTop}
+window.setT=function(t){
+ const s0=1.2,s1=7.2; const top=rowTop(0),bot=rowTop(4)+rows[4].offsetHeight;
+ let y; if(t<s0) y=-10; else if(t<s1) y=top+(bot-top)*((t-s0)/(s1-s0)); else y=-10;
+ scan.style.top=y+'px'; scan.style.display=(t>=s0&&t<s1)?'block':'none';
+ rows.forEach((r,i)=>{const pass=t>=s0&&y>=rowTop(i)+8; r.classList.toggle('lit',pass)});
+ boxes.forEach((b,j)=>{const ri=F[j][2]; const ft=s0+(s1-s0)*((rowTop(ri)+rows[ri].offsetHeight*0.55-top)/(bot-top))+(j%2)*0.25; const on=t>=ft; b.classList.toggle('n',on); const v=b.querySelector('.vv'); if(on){const n=Math.min(F[j][1].length,Math.floor((t-ft)*40)); v.textContent=F[j][1].slice(0,n)}else v.textContent=''});
+ if(t<s0){tag.style.cssText='background:#F8FAFC;border-color:#E5E7EB;color:#6B7280';tag.innerHTML='WAITING FOR A DOCUMENT';sub.textContent='Your team drops the draft in the job.'}
+ else if(t<s1+0.4){tag.style.cssText='background:#FBF4EF;border-color:#E6C9B6;color:#8A3F18';tag.innerHTML=ico('#8A3F18')+'NEXA READING… HBL_DRAFT.PDF';sub.textContent='Nexa reads every box: parties, vessel, containers, marks.'}
+ else{tag.style.cssText='background:#F0FDF4;border-color:#BBF7D0;color:#166534';tag.innerHTML=ico('#166534')+'NEXA READ · 10 BOXES FILLED';sub.textContent='Check the yellow boxes and confirm. No typing.'}
+ hint.textContent=t>=s1+0.4?'YELLOW = FILLED BY NEXA · CHECK AND CONFIRM':'';
+ const p=t>s1+1.2?(0.5+0.5*Math.sin((t-s1-1.2)*6)):0; cj.style.boxShadow=p?`0 0 0 ${4+6*p}px rgba(63,111,196,${0.35*(1-p)+0.1})`:'none';
+};
+setT(0);
+(function(){function fit(){var k=window.innerWidth/1280;document.body.style.transform='scale('+k+')';}fit();window.addEventListener('resize',fit);
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm){setT(9.5);return;}
+var t0=performance.now();(function f(n){setT(((n-t0)/1000)%12);requestAnimationFrame(f);})(t0);})();
+
+</script></body></html>
