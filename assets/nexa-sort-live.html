@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Drop every file. Nexa sorts and reads it.</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:1280px;height:720px;overflow:hidden;font-family:Inter,sans-serif;color:#111827;background:radial-gradient(900px 420px at 50% -5%,#F6EEE9,#fff 75%)}
+body{transform-origin:0 0}
+.win{position:absolute;left:90px;top:40px;width:1100px;background:#fff;border:1px solid #E5E7EB;border-radius:18px;box-shadow:0 30px 80px rgba(15,30,60,.14);overflow:hidden}
+.top{display:flex;align-items:center;gap:14px;padding:16px 24px;border-bottom:1px solid #F1F2F4}
+.dots i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+.top img{height:26px}.jn{margin-left:auto;font-weight:700;font-size:15px;letter-spacing:.02em}
+.chip{font-size:11.5px;font-weight:700;color:#2554D6;background:#EEF3FF;border-radius:999px;padding:4px 10px;letter-spacing:.04em}
+.tabs{display:flex;gap:30px;padding:0 32px;border-bottom:1px solid #F1F2F4;font-size:13.5px;font-weight:600;color:#4B5563;letter-spacing:.03em}
+.tabs span{padding:16px 0;transition:none}.tabs b{display:inline-block;font-size:11px;background:#EEF3FF;color:#2554D6;border-radius:999px;padding:2px 7px;margin-left:5px;min-width:20px;text-align:center}
+.drop{margin:22px 32px 0;border:2px dashed #C9D6F5;border-radius:12px;padding:14px;text-align:center;color:#2554D6;font-weight:700;font-size:13px;letter-spacing:.05em;background:#F7F9FF}
+.list{margin:14px 32px 26px;position:relative;height:300px}
+.f{position:absolute;left:0;right:0;height:66px;border:1px solid #E5E7EB;border-radius:12px;display:flex;align-items:center;gap:14px;padding:0 18px;background:#fff}
+.ft{font-size:11px;font-weight:800;border-radius:6px;padding:5px 7px;flex:none}
+.pdf{background:#FEE2E2;color:#B91C1C}.jpg{background:#E0E7FF;color:#3730A3}
+.nm{width:330px}.nm b{display:block;font-size:13.5px;letter-spacing:.03em}.nm small{font-size:12px;color:#6B7280}
+.st{flex:1;display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.04em}
+.rd{display:inline-flex;align-items:center;gap:7px;border:1px solid #E6C9B6;background:#FBF4EF;color:#8A3F18;border-radius:8px;padding:6px 10px}
+.ok{display:inline-flex;align-items:center;gap:7px;border:1px solid #F3D9A4;background:#FFF8E6;color:#7A4B00;border-radius:8px;padding:6px 10px}
+.to{color:#2554D6;margin-left:auto;white-space:nowrap}
+.ex{font-weight:600;color:#4B5563;font-size:12px;letter-spacing:.02em}
+.scan{position:absolute;left:0;right:0;height:2px;background:#C8662F;box-shadow:0 0 14px 4px rgba(200,102,47,.35)}
+.cap{position:absolute;left:0;right:0;top:604px;text-align:center}
+.cap h1{margin:0;font-size:32px;letter-spacing:-.02em;font-weight:800;color:#0F1E3C}.cap h1 em{font-style:normal;color:#C8662F}
+.cap p{margin:8px 0 0;font-size:18px;color:#4B5563;min-height:24px}
+</style></head><body>
+<div class="win">
+<div class="top"><span class="dots"><i style="background:#F87171"></i><i style="background:#FBBF24"></i><i style="background:#34D399"></i></span><img src="aarnexa-logo.svg" alt=""><span class="jn">IMP-2026-0412</span><span class="chip">FCL IMPORT</span></div>
+<div class="tabs"><span>OVERVIEW</span><span id="t0">SHIPPING DOCS<b>0</b></span><span>ARRIVAL &amp; DO</span><span id="t1">CUSTOMS<b>0</b></span><span id="t2">VENDOR BILLS<b>0</b></span><span>COSTING</span><span>BILLING</span></div>
+<div class="drop" id="drop">DROP FILES HERE · NEXA READS EACH ONE AND FILES IT IN ITS OWN TAB</div>
+<div class="list" id="list"></div>
+</div>
+<div class="cap"><h1>Drop every file. <em>Nexa</em> sorts it.</h1><p id="sub">&nbsp;</p></div>
+<script>
+var ICO=function(c){return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z" stroke="'+c+'" stroke-width="2"/><path d="M14 3v4h4" stroke="'+c+'" stroke-width="2"/><path d="M4 12h16" stroke="#C8662F" stroke-width="2.6"/></svg>'};
+var F=[
+ ['pdf','HBL_SUNRISE_DRAFT.PDF','184 KB','HOUSE BL (DRAFT)','SHIPPING DOCS',0,'10 BOXES FILLED ON THE JOB'],
+ ['pdf','INV_LINE_88412.PDF','96 KB','SHIPPING LINE INVOICE','VENDOR BILLS',2,'₹ 48,260 + GST · MATCHED BY CONTAINER'],
+ ['jpg','IMG_20261215_1032.JPG','2.1 MB','PACKING LIST','CUSTOMS',1,'412 CTNS · 8,240 KG'],
+ ['pdf','SCAN0017.PDF','310 KB','BILL OF ENTRY','CUSTOMS',1,'BOE NO. AND DATE FILLED']];
+var list=document.getElementById('list'),rows=[],sub=document.getElementById('sub'),tabs=[document.getElementById('t0'),document.getElementById('t1'),document.getElementById('t2')];
+F.forEach(function(f,i){var d=document.createElement('div');d.className='f';d.style.top=(i*74)+'px';d.innerHTML='<span class="ft '+f[0]+'">'+f[0].toUpperCase()+'</span><span class="nm"><b>'+f[1]+'</b><small>'+f[2]+'</small></span><span class="st"></span><div class="scan"></div>';list.appendChild(d);rows.push(d)});
+function cl(v){return Math.max(0,Math.min(1,v))}function ez(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+var IN=0.5,GAP=0.25,R0=1.8,RD=1.15,END=11;
+function setT(t){
+ var cnt=[0,0,0];
+ rows.forEach(function(r,i){var a=cl((t-IN-i*GAP)/0.45),e=ez(a);r.style.opacity=String(a);r.style.transform='translateY('+(-40*(1-e))+'px)';
+  var s=R0+i*RD,done=t>=s+RD-0.1,reading=t>=s&&!done,st=r.querySelector('.st'),sc=r.querySelector('.scan'),f=F[i];
+  sc.style.display=reading?'block':'none';if(reading){var p=cl((t-s)/(RD-0.1));sc.style.top=(6+54*(0.5-0.5*Math.cos(p*Math.PI*2)))+'px'}
+  var key=reading?'r':done?'d':'w';if(r.__k!==key){r.__k=key;st.innerHTML=key==='r'?'<span class="rd">'+ICO('#8A3F18')+'NEXA READING…</span>':key==='d'?'<span class="ok">'+ICO('#7A4B00')+'NEXA · '+f[3]+'</span><span class="ex">'+f[6]+'</span><span class="to">→ '+f[4]+'</span>':'<span style="color:#9CA3AF">WAITING</span>'}
+  if(done)cnt[f[5]]++;
+  r.style.boxShadow=done&&t<s+RD+0.6?'0 0 0 2px rgba(243,217,164,'+(1-cl((t-s-RD+0.1)/0.7))+')':'none';
+ });
+ tabs.forEach(function(tb,k){var b=tb.querySelector('b');if(b.textContent!=String(cnt[k]))b.textContent=cnt[k];
+  var last=-1;rows.forEach(function(r,i){var s=R0+i*RD+RD-0.1;if(F[i][5]===k&&t>=s)last=s});var g=last>=0?cl(1-(t-last)/0.8):0;
+  tb.style.color=g>0?'#2554D6':'';b.style.transform='scale('+(1+0.35*g)+')';b.style.background=g>0?'rgba(200,102,47,'+(0.15+0.5*g)+')':'#EEF3FF'});
+ var allDone=R0+3*RD+RD;
+ sub.textContent=t<R0?'Drop the whole set at once – any name, PDF or phone photo':t<allDone?'Nexa finds what each file is and reads it':'Each one in its own tab, boxes filled. Your team checks and confirms.';
+}
+(function(){function fit(){document.body.style.transform='scale('+(window.innerWidth/1280)+')'}fit();window.addEventListener('resize',fit);
+setT(0);if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){setT(9);return}
+var t0=performance.now();(function f(n){setT(((n-t0)/1000)%END);requestAnimationFrame(f)})(t0)})();
+</script></body></html>
