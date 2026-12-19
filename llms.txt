@@ -1,0 +1,18 @@
+# Aarnexa
+
+> Aarnexa is a freight forwarding ERP for forwarders in India, Singapore and Dubai. It covers sea import, air import, sea export, sales CRM with quotations, and finance with Indian GST and TDS, in one job file. Nexa, built into every module, reads BLs, HAWBs, vendor bills, packing lists and other freight documents, finds what each file is, and fills the job for the team to check.
+
+## Products
+- [Nexa](https://aarnexa.com/nexa.html): reads freight documents and fills the job; included for every user, no read limits
+- [Sea Import](https://aarnexa.com/sea-import.html): IGM, BOE, DO and free days; warns before detention
+- [Air Import](https://aarnexa.com/air-import.html): HAWB to delivery, flights, stops and demurrage
+- [Sea Export](https://aarnexa.com/sea-export.html): bookings, SI, VGM, BL, cut-off alerts, daily customer DSR
+- [Sales CRM](https://aarnexa.com/sales-crm.html): leads, follow-ups, costing, quotations by email or WhatsApp
+- [Finance and GST](https://aarnexa.com/finance-gst.html): invoices, vendor bills, receipts, GST and TDS
+- [Made for your team](https://aarnexa.com/customised.html): roles, formats, numbering, branches
+
+## Getting started
+- [Pricing](https://aarnexa.com/pricing.html): one plan, every module; one-time setup fee plus a fee per user per month; no per-shipment fees
+- [Try Aarnexa for 7 days](https://aarnexa.com/start.html)
+- [Book a 30-minute call](https://aarnexa.com/book.html)
+- Contact: support@aarnexa.com
